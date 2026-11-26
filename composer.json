@@ -1,0 +1,15 @@
+{
+    "name": "usuario/tcc",
+    "autoload": {
+        "psr-4": {
+            "Usuario\\Tcc\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Lucas Medina Bosso",
+            "email": "lmbosso2008@gmail.com"
+        }
+    ],
+    "require": {}
+}
