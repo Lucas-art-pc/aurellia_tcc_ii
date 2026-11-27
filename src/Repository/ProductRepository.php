@@ -183,29 +183,32 @@ class ProductRepository
         return (int) $this->pdo->lastInsertId();
     }
 
-    public function editaProduto(Products $product): void
+    public function atualizarProduto(int $id, array $d): bool
     {
-        $sql = "UPDATE produtos
-                SET nome_prod = :nome,
-                    categoria_prod = :categoria,
-                    subcategoria_prod = :subcategoria,
-                    modelo_prod = :modelo,
-                    descricao_prod = :descricao,
-                    cuidados_prod = :cuidados,
-                    preco_prod = :preco,
-                    preco_promocional_prod = :preco_promocional,
-                    exibir_preco_prod = :exibir_preco,
-                    sob_consulta_prod = :sob_consulta,
-                    url_imagem_prod = :imagem,
-                    ativo_prod = :ativo,
-                    destaque_prod = :destaque,
-                    novidade_prod = :novidade
-                WHERE id_prod = :id_prod";
+        $sql = "UPDATE produtos SET
+            nome_prod = :nome,
+            categoria_prod = :categoria,
+            subcategoria_prod = :subcategoria,
+            modelo_prod = :modelo,
+            descricao_prod = :descricao,
+            cuidados_prod = :cuidados,
+            preco_prod = :preco,
+            preco_promocional_prod = :promocional,
+            exibir_preco_prod = :exibir_preco,
+            sob_consulta_prod = :sob_consulta,
+            url_imagem_prod = COALESCE(:imagem, url_imagem_prod),
+            ativo_prod = :ativo,
+            destaque_prod = :destaque,
+            novidade_prod = :novidade,
+            atualizado_em_prod = NOW()
+          WHERE id_prod = :id";
 
-        $statement = $this->pdo->prepare($sql);
-        $this->bindCampos($statement, $product);
-        $statement->bindValue(':id_prod', $product->getId(), PDO::PARAM_INT);
-        $statement->execute();
+        $stmt = $this->pdo->prepare($sql);
+        foreach ($d as $chave => $valor) {
+            $stmt->bindValue(':' . $chave, $valor);
+        }
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        return $stmt->execute();
     }
 
     public function deletaProduto(int $id): void

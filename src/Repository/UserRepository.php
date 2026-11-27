@@ -25,13 +25,14 @@ class UserRepository
     return $admin ?: null;
   }
 
-  public function criar(string $nome, string $email, string $password): int|false
+  public function criar(string $nome, string $email, string $type, string $password): int|false
   {
-    $sql = "INSERT INTO users (name_user, email_user, password_user)
-          VALUES (:nome, :email, :senha)";
+    $sql = "INSERT INTO users (name_user, email_user, type_user, password_user)
+          VALUES (:nome, :email, :type, :senha)";
     $stmt = $this->pdo->prepare($sql);
     $stmt->bindValue(':nome', $nome);
     $stmt->bindValue(':email', $email);
+    $stmt->bindValue(':type', $type);
     $stmt->bindValue(':senha', $password);
 
     return $stmt->execute() ? (int) $this->pdo->lastInsertId() : false;

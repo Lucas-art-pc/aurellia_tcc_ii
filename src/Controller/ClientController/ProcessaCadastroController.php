@@ -19,6 +19,7 @@ class ProcessaCadastroController implements Controller
 
       $nome  = trim((string) filter_input(INPUT_POST, 'name_user', FILTER_SANITIZE_SPECIAL_CHARS));
       $email = filter_input(INPUT_POST, 'email_user', FILTER_VALIDATE_EMAIL);
+      $type = 'user';
       $senha = (string) filter_input(INPUT_POST, 'password_user');
 
       // Validações
@@ -45,7 +46,7 @@ class ProcessaCadastroController implements Controller
 
       // Cria o usuário com a senha em hash
       $hash = password_hash($senha, PASSWORD_DEFAULT);
-      $idUser = $this->userRepository->criar($nome, $email, $hash);
+      $idUser = $this->userRepository->criar($nome, $email, $type, $hash);
 
       if (!$idUser) {
         return $this->voltarComErro('Não foi possível criar a conta. Tente novamente.');
@@ -55,6 +56,7 @@ class ProcessaCadastroController implements Controller
       session_regenerate_id(true);
       $_SESSION['id_user'] = $idUser;
       $_SESSION['name_user'] = $nome;
+      $_SESSION['type_user'] = $type;
 
       header('Location: /');
       exit();
