@@ -210,6 +210,16 @@
           $nome   = htmlspecialchars($brinco->getNome());
           $imagem = htmlspecialchars($brinco->getImagem());
           $link   = 'produto?id=' . $id;
+
+          $pastaFotos = '/uploads/produtos/';
+
+            $arquivo = (string) $brinco->getImagem();
+            if (!preg_match('#^(https?://|data:)#', $arquivo)) {
+              // se o banco já guarda a pasta (ex.: images/anel.jpg), só garante a barra inicial
+              $arquivo = str_contains($arquivo, '/')
+                ? '/' . ltrim($arquivo, '/')
+                : $pastaFotos . $arquivo;
+            }
           $mostrarPreco = $brinco->isExibirPreco() && !$brinco->isSobConsulta();
           ?>
           <article class="card product-card-reveal in" style="--card-index:<?= $indice ?>">
@@ -226,7 +236,7 @@
                 </span>
               <?php endif; ?>
 
-              <img class="card-photo-primary is-loaded" src="<?= $imagem ?>" alt="<?= $nome ?>" loading="lazy" decoding="async">
+              <img class="card-photo-primary is-loaded" src="<?= $arquivo ?>" alt="<?= $nome ?>" loading="lazy" decoding="async">
             </a>
 
             <div class="card-body">
