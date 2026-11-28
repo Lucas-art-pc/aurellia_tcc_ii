@@ -1,5 +1,7 @@
 <?php
-
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 use Usuario\Tcc\Controller\AdminController\AdicionarProdutoController;
 use Usuario\Tcc\Controller\AdminController\DashboardController;
 use Usuario\Tcc\Controller\AdminController\EditarProdutoController;
@@ -7,6 +9,7 @@ use Usuario\Tcc\Controller\AdminController\ListaProdutosController;
 use Usuario\Tcc\Controller\AdminController\ProcessaEdicaoController;
 use Usuario\Tcc\Controller\AdminController\VisualizarProdutoController;
 use Usuario\Tcc\Controller\AdminController\LoginAdminController;
+use Usuario\Tcc\Controller\AdminController\ProcessaAdicaoProdutoController;
 use Usuario\Tcc\Controller\ClientController\AneisController;
 use Usuario\Tcc\Controller\ClientController\BrincosController;
 use Usuario\Tcc\Controller\ClientController\ColaresController;
@@ -43,6 +46,8 @@ return[
   'POST|/cadastro' => [ProcessaCadastroController::class, 'requestProcess'],
   'POST|/login-admin' => [ProcessaLoginAdminController::class, 'requestProcess'],
   'POST|/editar-produto' => [ProcessaEdicaoController::class, 'requestProcess'],
+  'POST|/adicionar-produto' => [ProcessaAdicaoProdutoController::class, 'requestProcess'],
+
 
 
 

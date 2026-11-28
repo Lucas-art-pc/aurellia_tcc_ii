@@ -309,7 +309,7 @@
     <!-- WhatsApp -->
     <a
       class="contact-card whatsapp-card"
-      href="https://wa.me/5518996417009"
+      href="https://wa.me/18996485507"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Conversar com a Moblyt pelo WhatsApp">

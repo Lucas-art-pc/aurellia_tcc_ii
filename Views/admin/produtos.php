@@ -11,8 +11,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Italiana&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles/admin.css?v=products-toolbar-20261022-1" />
-  <link rel="stylesheet" href="styles/styles.css" />
+  <link rel="stylesheet" href="/styles/admin.css?v=products-toolbar-20261022-1" />
+  <link rel="stylesheet" href="/styles/styles.css" />
+  <link rel="stylesheet" href="/styles/responsive.css?v=products-toolbar-20261022-1" />
   <link
     rel="stylesheet"
     href="styles/responsive.css?v=products-toolbar-20261022-1" />
@@ -26,7 +27,7 @@
         <h2>Produtos <em>da loja.</em></h2>
         <p>Pesquise e atualize as peças que aparecem na vitrine.</p>
       </div>
-      <a class="admin-button primary" href="adicionar-produto.html">Adicionar produto</a>
+      <a class="admin-button primary" href="/cadastro-produto">Adicionar produto</a>
     </section>
     <section class="panel-card product-manager">
       <div class="product-toolbar">
@@ -82,8 +83,25 @@
             </tr>
           </thead>
           <tbody>
-            <?php foreach ($produtos as $produto): ?>
-              <tr>
+            <?php foreach ($produtos as $i => $produto):
+              $promo = $produto->getPrecoPromocional();
+              $precoFinal = ($promo !== null && $promo > 0 && $promo < $produto->getPreco())
+                ? $promo
+                : $produto->getPreco();
+            ?>
+              <tr
+                data-ordem="<?= $i ?>"
+                data-busca="<?= htmlspecialchars(implode(' ', [
+                              $produto->getNome(),
+                              $produto->getModelo(),
+                              $produto->getDescricao(),
+                            ])) ?>"
+                data-nome="<?= htmlspecialchars($produto->getNome()) ?>"
+                data-categoria="<?= htmlspecialchars($produto->getCategoria()) ?>"
+                data-ativo="<?= $produto->isAtivo() ? 'true' : 'false' ?>"
+                data-destaque="<?= $produto->isDestaque() ? '1' : '0' ?>"
+                data-novidade="<?= $produto->isNovidade() ? '1' : '0' ?>"
+                data-preco="<?= (float) $precoFinal ?>">
                 <td><?= htmlspecialchars($produto->getNome()) ?></td>
                 <td><?= htmlspecialchars($produto->getCategoria()) ?></td>
                 <td>R$ <?= number_format($produto->getPreco(), 2, ',', '.') ?></td>
@@ -106,22 +124,15 @@
           class="admin-button secondary"
           id="emptyClearFilters"
           type="button">
-          Limpar busca e filtros</button><a
-          class="admin-button primary"
-          id="emptyAddProduct"
-          href="adicionar-produto.html"
-          hidden>Adicionar produto</a>
+          Limpar busca e filtros</button>
+        <a class="admin-button primary" id="emptyAddProduct" href="/cadastro-produto" hidden>Adicionar produto</a>
       </div>
     </section>
   </div>
-  <script src="js/admin/storage.js?v=retire-ring-seed-product-20261106-1"></script>
-  <script src="js/admin/format.js"></script>
-  <script src="js/admin/ui.js?v=remove-alliances-20261103-6"></script>
-  <script src="js/admin/dashboard.js"></script>
-  <script src="js/admin/produto-form.js"></script>
-  <script src="js/admin/visualizacao.js"></script>
-  <script src="js/admin/configuracoes.js"></script>
-  <script src="js/admin/admin.js"></script>
+  <script src="/js/admin/storage.js"></script>
+  <script src="/js/admin/ui.js"></script>
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/filtro-produtos.js"></script>
 </body>
 
 </html>

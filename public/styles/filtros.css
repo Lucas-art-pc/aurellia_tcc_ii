@@ -1,0 +1,80 @@
+/* Área de filtros — herda cores e fontes do site */
+.catalog-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.catalog-mobile-toggle { display: none; }
+
+.filtro-form { display: flex; flex-direction: column; gap: 24px; }
+
+.filtro-grupo {
+  border: 0;
+  border-bottom: 1px solid rgba(128, 128, 128, .3);
+  margin: 0;
+  padding: 0 0 20px;
+  min-width: 0;
+}
+
+.filtro-titulo {
+  display: block;
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.filtro-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(128, 128, 128, .45);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .9rem;
+}
+
+.filtro-preco { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.filtro-opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.filtro-opcao input { accent-color: currentColor; }
+
+.filtro-limpar,
+.catalog-mobile-toggle {
+  padding: 11px 16px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* garante que o card filtrado suma, mesmo que .card use display:flex */
+#gridProdutos .card[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .catalog-shell { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .catalog-mobile-toggle { display: block; width: 100%; }
+
+  #catalogFilters { display: none; }
+  #catalogFilters.is-open {
+    display: block;
+    position: static;
+    transform: none;
+    visibility: visible;
+    opacity: 1;
+    width: auto;
+  }
+}

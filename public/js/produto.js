@@ -124,7 +124,7 @@
     renderRelated(item);
     refreshFavoriteState();
     const message = `Olá! Tenho interesse no produto ${name} (${item.id}).`;
-    byId("productWhatsApp").href = `https://wa.me/5518998183116?text=${encodeURIComponent(message)}`;
+    byId("productWhatsApp").href = `https://wa.me/18996485507?text=${encodeURIComponent(message)}`;
     content.hidden = false;
     content.classList.add("product-content-ready");
   }

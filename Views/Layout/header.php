@@ -17,12 +17,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/filtros.css" />
   </head>
     <body>
     <!-- NAV -->
     <header id="nav" class="nav">
       <div class="nav-inner">
-        <a href="#home" class="brand">
+        <a href="/" class="brand">
           <span class="brand-mark" aria-hidden="true">A</span>
           <span class="brand-name">AURELLE</span>
         </a>

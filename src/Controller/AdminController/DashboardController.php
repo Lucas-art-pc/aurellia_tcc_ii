@@ -15,6 +15,8 @@ class DashboardController implements Controller{
     $contadorAtivos = $this->productRepository->contaProdutosAtivos();
     $produtosAtualizados = $this->productRepository->atualizadosRecentemente();
     $contadorProdutos = $this->productRepository->contaProdutos();
+    $contadorDestaque = $this->productRepository->contaDestaques();
+    $contadorNovidades = $this->productRepository->contaNovidades();
     require_once __DIR__ . "/../../../Views/admin/dashboard.php";
   }
 }

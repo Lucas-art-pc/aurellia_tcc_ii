@@ -11,11 +11,8 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Italiana&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles/admin.css" />
-    <link
-      rel="stylesheet"
-      href="styles/responsive.css"
-    />
+    <link rel="stylesheet" href="/styles/admin.css" />
+<link rel="stylesheet" href="/styles/responsive.css" />
   </head>
   <body>
     <div data-admin-page="add">
@@ -29,7 +26,18 @@
           >← Voltar aos produtos</a
         >
       </section>
-      <form class="product-form" id="productForm">
+
+      <!-- ALTERADO: área para mensagem de erro vinda do controller (?erro=...) -->
+      <p class="form-alert" id="formAlert" role="alert" hidden></p>
+
+      <!-- ALTERADO: method, action e enctype (obrigatório para upload) -->
+      <form
+        class="product-form"
+        id="productForm"
+        method="post"
+        action="/adicionar-produto"
+        enctype="multipart/form-data"
+      >
         <section class="panel-card form-section">
           <div class="form-section-heading">
             <div><h3>Informações do produto</h3></div>
@@ -79,6 +87,8 @@
             >
           </div>
         </section>
+
+        <!-- ALTERADO: seção alinhada ao padrão e com name em todos os campos -->
         <section class="panel-card form-section">
           <div class="form-section-heading">
             <div>
@@ -87,42 +97,50 @@
             </div>
           </div>
           <div class="form-grid">
-            <label class="form-field">
-              Material:
-              <select name="" id="">
+            <label class="form-field"
+              ><span>Material</span
+              ><select name="material">
                 <option value="">Nenhum material informado</option>
-                <option value="ouro_18k"></option>
-              </select>
-            </label>
-
-            <label class="form-field">
-              Cor:
-              <select name="" id="">
-                <option value="">Nenhum material informado</option>
-                <option value="ouro_18k"></option>
-              </select>
-            </label>
-
-            <label class="form-field">
-              Pedra:
-              <input type="text" placeholder="Pedra utilizada na semijoia">
-            </label>
-
-            <label class="form-field">
-              Tamanho*:
-              <input type="number">
-            </label>
-
+                <option value="ouro_18k">Ouro 18k</option>
+              </select></label
+            >
+            <label class="form-field"
+              ><span>Cor</span
+              ><select name="color">
+                <option value="">Nenhuma cor informada</option>
+                <option value="dourado">Dourado</option>
+                <option value="prateado">Prateado</option>
+              </select></label
+            >
+            <label class="form-field"
+              ><span>Pedra</span
+              ><input
+                name="stone"
+                type="text"
+                maxlength="80"
+                placeholder="Pedra utilizada na semijoia"
+            /></label>
+            <label class="form-field"
+              ><span>Tamanho *</span
+              ><input
+                name="size"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Ex.: 16"
+            /></label>
             <label class="form-field wide"
               ><span>Cuidados com a peça</span
               ><textarea
                 name="careInstructions"
                 rows="2"
                 placeholder="Orientações específicas cadastradas para este produto"
-              ></textarea>
-            </label>
+              ></textarea
+            ></label>
           </div>
         </section>
+
         <section class="panel-card form-section">
           <div class="form-section-heading">
             <div><h3>Preço</h3></div>
@@ -157,6 +175,7 @@
             >
           </div>
         </section>
+
         <section class="panel-card form-section">
           <div class="form-section-heading">
             <div>
@@ -171,13 +190,21 @@
             ><small
               >JPG, PNG ou WebP · Até 2 MB por arquivo · Otimizadas ao
               salvar</small
-            ><input id="imageFiles" type="file" accept="image/*" multiple
+            >
+            <!-- ALTERADO: name="images[]" para o PHP receber um array de arquivos -->
+            <input
+              id="imageFiles"
+              name="images[]"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
           /></label>
           <p class="image-empty" id="imageEmpty">
             Ainda não há imagens selecionadas.
           </p>
           <div class="image-preview-grid" id="imagePreview"></div>
         </section>
+
         <section class="panel-card form-section">
           <div class="form-section-heading">
             <div>
@@ -206,16 +233,29 @@
             produto ativo.
           </p>
         </section>
+
         <div class="form-actions">
-          <a class="admin-button secondary" href="/produtos">Cancelar</a
+          <!-- ALTERADO: mesma rota do botão "Voltar" -->
+          <a class="admin-button secondary" href="/lista-produtos">Cancelar</a
           ><button class="admin-button primary" type="submit">
             Salvar produto
           </button>
         </div>
       </form>
     </div>
+
+    <!-- ALTERADO: exibe o erro enviado pelo controller via ?erro= -->
+    <script>
+      (function () {
+        var erro = new URLSearchParams(window.location.search).get("erro");
+        if (!erro) return;
+        var alerta = document.getElementById("formAlert");
+        alerta.textContent = erro; // textContent evita injeção de HTML
+        alerta.hidden = false;
+      })();
+    </script>
+
     <script src="js/admin/storage.js?v=retire-ring-seed-product-20261106-1"></script>
-    
     <script src="js/admin/format.js"></script>
     <script src="js/admin/ui.js?v=remove-alliances-20261103-6"></script>
     <script src="js/admin/dashboard.js"></script>

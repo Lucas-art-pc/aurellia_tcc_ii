@@ -36,6 +36,18 @@ class ProductRepository
         $sql = "SELECT COUNT(*) FROM produtos;";
         return (int) $this->pdo->query($sql)->fetchColumn();
     }
+
+    public function contaDestaques(): int
+    {
+        $sql = "SELECT COUNT(*) FROM produtos WHERE destaque_prod = 1;";
+        return (int) $this->pdo->query($sql)->fetchColumn();
+    }
+
+    public function contaNovidades(): int
+    {
+        $sql = "SELECT COUNT(*) FROM produtos WHERE novidade_prod = 1;";
+        return (int) $this->pdo->query($sql)->fetchColumn();
+    }
     /**
      * Produtos para a vitrine pública (somente ativos).
      */

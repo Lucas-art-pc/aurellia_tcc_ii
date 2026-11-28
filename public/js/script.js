@@ -563,8 +563,8 @@ const pathCategory = (window.location.pathname.split("/").pop() || "")
   .toLowerCase();
 let categoriaAtiva = isCategoryPage
   ? (document.body.dataset.category
-      || requestedCategory
-      || (categoriaNomes[pathCategory] ? pathCategory : "all"))
+    || requestedCategory
+    || (categoriaNomes[pathCategory] ? pathCategory : "all"))
   : "all";
 
 const grid = document.getElementById("gridProdutos");
@@ -806,8 +806,8 @@ function renderProductCard(product, showCategory = true, index = 0) {
           </span>
         ` : ""}
         ${primaryImage
-          ? `<img class="card-photo-primary" src="${escapeHTML(primaryImage)}" alt="${escapeHTML(product.nome)}" loading="lazy">`
-          : `<span class="card-image-placeholder" aria-hidden="true">Foto não cadastrada</span>`}
+      ? `<img class="card-photo-primary" src="${escapeHTML(primaryImage)}" alt="${escapeHTML(product.nome)}" loading="lazy">`
+      : `<span class="card-image-placeholder" aria-hidden="true">Foto não cadastrada</span>`}
         ${secondaryImage ? `<img class="card-photo-secondary" src="${escapeHTML(secondaryImage)}" alt="" loading="lazy">` : ""}
       </a>
       <div class="card-body">
@@ -815,16 +815,16 @@ function renderProductCard(product, showCategory = true, index = 0) {
         <h3 class="card-title"><a class="card-title-link" href="${escapeHTML(productUrl)}">${escapeHTML(product.nome)}</a></h3>
         <div class="card-price">
           ${product.showPrice && !product.consultation
-            ? `<b>${formatPrice(product.preco)}</b>`
-            : `<b>${product.consultation ? "Sob consulta" : ""}</b>`}
+      ? `<b>${formatPrice(product.preco)}</b>`
+      : `<b>${product.consultation ? "Sob consulta" : ""}</b>`}
           ${product.de && product.showPrice && !product.consultation
-            ? `<s>${formatPrice(product.de)}</s>`
-            : ""}
+      ? `<s>${formatPrice(product.de)}</s>`
+      : ""}
         </div>
         <div class="card-actions">
           ${product.variation && product.variation.required
-            ? `<a class="card-add-cart card-variation-link" href="${escapeHTML(productUrl)}">Escolher opção</a>`
-            : `<button class="card-add-cart" type="button" data-id="${escapeHTML(product.id)}">Adicionar à sacola</button>`}
+      ? `<a class="card-add-cart card-variation-link" href="${escapeHTML(productUrl)}">Escolher opção</a>`
+      : `<button class="card-add-cart" type="button" data-id="${escapeHTML(product.id)}">Adicionar à sacola</button>`}
           <button class="card-quick" type="button" data-id="${escapeHTML(product.id)}">Comprar pelo WhatsApp</button>
         </div>
       </div>
@@ -852,7 +852,7 @@ function setupHeroCarousel() {
   const description = document.getElementById("heroDescription");
   const pagination = document.getElementById("heroPagination");
 
-  if (!hero || !heroBg || !controls || !content || !title || !description || heroLayers.length < 2) return () => {};
+  if (!hero || !heroBg || !controls || !content || !title || !description || heroLayers.length < 2) return () => { };
 
   const duration = 6000;
   const compactViewport = window.matchMedia("(max-width: 820px)");
@@ -1681,22 +1681,22 @@ try {
   const parsedCart = storedCart ? JSON.parse(storedCart) : [];
   if (!Array.isArray(parsedCart)) throw new Error("A sacola salva não contém uma lista.");
   function parsePreco(valor) {
-  if (typeof valor === "number") return valor;
-  const limpo = String(valor ?? "")
-    .replace(/[^\d,.-]/g, "")
-    .replace(/\.(?=\d{3}\b)/g, "")
-    .replace(",", ".");
-  return Number(limpo);
-}
+    if (typeof valor === "number") return valor;
+    const limpo = String(valor ?? "")
+      .replace(/[^\d,.-]/g, "")
+      .replace(/\.(?=\d{3}\b)/g, "")
+      .replace(",", ".");
+    return Number(limpo);
+  }
 
-carrinho = parsedCart
-  .map(item => ({ ...item, preco: parsePreco(item.preco), quantidade: Number(item.quantidade) }))
-  .filter(item =>
-    item && item.id != null
-    && Number.isFinite(item.preco) && item.preco > 0
-    && Number.isInteger(item.quantidade) && item.quantidade > 0
-    && item.nome
-  );
+  carrinho = parsedCart
+    .map(item => ({ ...item, preco: parsePreco(item.preco), quantidade: Number(item.quantidade) }))
+    .filter(item =>
+      item && item.id != null
+      && Number.isFinite(item.preco) && item.preco > 0
+      && Number.isInteger(item.quantidade) && item.quantidade > 0
+      && item.nome
+    );
   if (localStorage.getItem(cartStorageKey) === null && carrinho.length) {
     localStorage.setItem(cartStorageKey, JSON.stringify(carrinho));
   }
@@ -1960,7 +1960,7 @@ window.AureliaCart = {
   open: abrirCarrinho
 };
 
-const WHATSAPP_NUMBER = "5518996417009";
+const WHATSAPP_NUMBER = "18996485507";
 const ACCOUNT_STORAGE_KEYS = {
   users: "jewelry_users",
   session: "jewelry_session",
@@ -1991,137 +1991,11 @@ const storageService = {
 
 const authService = {
   getCurrentUser() {
-    const directSession = storageService.get(ACCOUNT_STORAGE_KEYS.session, null);
-    const legacySession = (() => {
-      try {
-        const raw = localStorage.getItem("aurelleAccountSession");
-        return raw ? JSON.parse(raw) : null;
-      } catch (error) {
-        return null;
-      }
-    })();
-    const session = directSession && (directSession.userId || directSession.email) ? directSession : (legacySession && (legacySession.userId || legacySession.email) ? legacySession : null);
-    if (!session || !(session.userId || session.email)) return null;
-
-    const users = storageService.get(ACCOUNT_STORAGE_KEYS.users, []);
-    const legacyUsers = (() => {
-      try {
-        const raw = localStorage.getItem("aurelleAccountUsers");
-        return raw ? JSON.parse(raw) : [];
-      } catch (error) {
-        return [];
-      }
-    })();
-    const uniqueUsers = [...users, ...legacyUsers];
-    const candidate = uniqueUsers.find(user => {
-      if (!user) return false;
-      return String(user.id || "") === String(session.userId || "") || String(user.email || "") === String(session.email || "") || String(user.email || "") === String(session.userId || "");
-    });
-
-    if (candidate) return candidate;
-
-    const currentLegacyUser = (() => {
-      try {
-        const raw = localStorage.getItem("aurelleAccountUser");
-        return raw ? JSON.parse(raw) : null;
-      } catch (error) {
-        return null;
-      }
-    })();
-
-    if (currentLegacyUser && (currentLegacyUser.email === session.email || currentLegacyUser.email === session.userId)) {
-      return currentLegacyUser;
-    }
-
-    return null;
+    return window.USUARIO || null;
   },
+
   isLoggedIn() {
     return Boolean(this.getCurrentUser());
-  },
-  login(email, password) {
-    const normalizedEmail = String(email || "").trim().toLowerCase();
-    const users = storageService.get(ACCOUNT_STORAGE_KEYS.users, []);
-    const legacyUsers = (() => {
-      try {
-        const raw = localStorage.getItem("aurelleAccountUsers");
-        return raw ? JSON.parse(raw) : [];
-      } catch (error) {
-        return [];
-      }
-    })();
-    const uniqueUsers = [...users, ...legacyUsers];
-    const user = uniqueUsers.find(item => String(item.email || "").trim().toLowerCase() === normalizedEmail);
-    if (!user || user.password !== String(password || "")) {
-      return { success: false, message: "E-mail ou senha incorretos." };
-    }
-
-    const normalizedUser = {
-      ...user,
-      id: user.id || user.email || `user-${Date.now()}`,
-      cpf: user.cpf || "",
-      birth: user.birth || "",
-      phone: user.phone || "",
-      initials: user.initials || ((user.name || "A").trim().split(" ").slice(0, 2).map(part => part[0]).join("").toUpperCase() || "A")
-    };
-
-    storageService.set(ACCOUNT_STORAGE_KEYS.session, { userId: normalizedUser.id, name: normalizedUser.name, email: normalizedUser.email });
-    localStorage.setItem("aurelleAccountSession", JSON.stringify({ userId: normalizedUser.id, name: normalizedUser.name, email: normalizedUser.email }));
-    localStorage.setItem("aurelleAccountUser", JSON.stringify(normalizedUser));
-    localStorage.setItem("aurelleAccountUsers", JSON.stringify([...new Map([...legacyUsers, ...users, normalizedUser].map(item => [String(item.email || item.id || Math.random()), item])).values()]));
-    return { success: true, user: normalizedUser };
-  },
-  register(payload = {}) {
-    const users = storageService.get(ACCOUNT_STORAGE_KEYS.users, []);
-    const legacyUsers = (() => {
-      try {
-        const raw = localStorage.getItem("aurelleAccountUsers");
-        return raw ? JSON.parse(raw) : [];
-      } catch (error) {
-        return [];
-      }
-    })();
-    const email = String(payload.email || "").trim().toLowerCase();
-    const name = String(payload.name || "").trim();
-    const password = String(payload.password || "");
-    if (!name || !email || !password) {
-      return { success: false, message: "Preencha nome, e-mail e senha." };
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return { success: false, message: "Digite um e-mail válido." };
-    }
-    if (password.length < 8) {
-      return { success: false, message: "A senha deve ter pelo menos 8 caracteres." };
-    }
-    if ([...users, ...legacyUsers].some(user => String(user.email || "").trim().toLowerCase() === email)) {
-      return { success: false, message: "Este e-mail já está cadastrado." };
-    }
-    const user = {
-      id: `user-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
-      name,
-      email,
-      password,
-      phone: String(payload.phone || "").trim(),
-      cpf: "",
-      birth: "",
-      createdAt: new Date().toISOString(),
-      initials: (name || "A").trim().split(" ").slice(0, 2).map(part => part[0]).join("").toUpperCase() || "A"
-    };
-    const nextUsers = [...users, user];
-    storageService.set(ACCOUNT_STORAGE_KEYS.users, nextUsers);
-    storageService.set(ACCOUNT_STORAGE_KEYS.session, { userId: user.id, name: user.name, email: user.email });
-    localStorage.setItem("aurelleAccountSession", JSON.stringify({ userId: user.id, name: user.name, email: user.email }));
-    localStorage.setItem("aurelleAccountUser", JSON.stringify(user));
-    localStorage.setItem("aurelleAccountUsers", JSON.stringify(nextUsers));
-    return { success: true, user };
-  },
-  logout() {
-    storageService.remove(ACCOUNT_STORAGE_KEYS.session);
-    localStorage.removeItem("aurelleAccountSession");
-    localStorage.removeItem("aurelleAccountUser");
-    localStorage.removeItem("aurelleAccountUsers");
-    if (typeof window !== "undefined") {
-      window.location.href = "index.html";
-    }
   }
 };
 
@@ -2267,7 +2141,7 @@ function showWhatsAppAuthModal(options = {}) {
         storageService.remove(ACCOUNT_STORAGE_KEYS.pending);
       }
 
-      window.location.href = action === "login" ? "conta/login.html" : "conta/cadastro.html";
+      window.location.href = action === "login" ? "/login" : "/cadastro";
     });
   });
   modal.querySelectorAll("[data-close-auth-modal]").forEach(element => {
@@ -2331,22 +2205,8 @@ window.AureliaAccount = {
     openWhatsApp(message) {
       openWhatsAppUrl(message);
     },
-    createForProduct(product, quantity = 1, variation = {}) {
-      const currentUser = authService.getCurrentUser();
-      if (!product) return null;
-      const request = currentUser ? requestService.registerRequest({
-        productId: product.id,
-        productName: product.nome,
-        image: product.img || "",
-        price: Number(product.preco || 0),
-        quantity,
-        variation,
-        notes: "WhatsApp aberto — solicitação registrada localmente"
-      }) : null;
-      const user = currentUser || null;
-      const message = buildWhatsAppMessage(product, user, quantity, variation);
-      openWhatsAppUrl(message);
-      return { message, request };
+    createForProduct(produto, quantity = 1, variation = {}) {
+      window.AureliaAccount.openProductWhatsApp(produto, quantity, variation);
     }
   },
   openProductWhatsApp(product, quantity = 1, variation = {}) {
@@ -2643,55 +2503,46 @@ if (cartItems) {
 }
 
 
-const checkoutBtn =
-  document.getElementById(
-    "checkoutBtn"
-  );
+const checkoutBtn = document.getElementById("checkoutBtn");
 
 if (checkoutBtn) {
   checkoutBtn.addEventListener("click", () => {
-    if (carrinho.length === 0) return;
-
     if (!authService.isLoggedIn()) {
       showWhatsAppAuthModal();
       return;
     }
 
-    const currentUser = authService.getCurrentUser();
+    const currentUser = authService.getCurrentUser(); // pode ser null
+
     const itens = carrinho.map((item, index) => {
-      const subtotal = item.preco * item.quantidade;
-      const variation = Object.entries(item.variation || {}).map(([name, value]) => `${name}: ${value}`).join(", ");
+      const variacao = Object.entries(item.variation || {})
+        .map(([nome, valor]) => `${nome}: ${valor}`)
+        .join(", ");
+
       return [
-        `${index + 1}. ${item.nome}${variation ? ` (${variation})` : ""}`,
+        `${index + 1}. ${item.nome}${variacao ? ` (${variacao})` : ""}`,
+        `   Código: ${item.id}`,
         `   Quantidade: ${item.quantidade} x ${formatPrice(item.preco)}`,
-        `   Subtotal: ${formatPrice(subtotal)}`
+        `   Subtotal: ${formatPrice(item.preco * item.quantidade)}`
       ].join("\n");
     });
 
     const mensagem = [
-      "Olá! Tudo bem? 😊",
+      "Olá! Tudo bem?",
       "",
       "*PEDIDO DE COMPRA — AURELLE*",
       "",
-      `*Cliente:* ${currentUser.name}`,
-      "",
+      ...(currentUser ? [`*Cliente:* ${currentUser.name}`, ""] : []),
       "*Itens do pedido:*",
       ...itens,
       "",
-      `Produtos diferentes: ${carrinho.length}`,
-      `Quantidade total: ${quantidadeCarrinho()} ${quantidadeCarrinho() === 1 ? "unidade" : "unidades"}`,
+      `Quantidade total: ${quantidadeCarrinho()}`,
       `*Total do pedido: ${formatPrice(totalCarrinho())}*`,
       "",
-      "Gostaria de confirmar a disponibilidade, as formas de pagamento e as opções de entrega.",
-      "",
-      "Aguardo o retorno. Obrigado(a)!"
+      "Gostaria de confirmar a disponibilidade, o pagamento e a entrega."
     ].join("\n");
 
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    openWhatsAppUrl(mensagem);
   });
 }
 
