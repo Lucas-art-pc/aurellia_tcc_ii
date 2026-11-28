@@ -1,5 +1,4 @@
 <?php require_once __DIR__ . "/Layout/header.php" ?>
-<link rel="stylesheet" href="/css/filtros.css">
 
 <main class="category-page-main">
   <nav class="breadcrumbs" aria-label="Caminho da página">

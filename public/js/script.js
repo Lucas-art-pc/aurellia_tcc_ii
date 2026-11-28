@@ -2195,6 +2195,9 @@ function resumePendingWhatsAppAfterAuth() {
 window.addEventListener("DOMContentLoaded", initHomeAccountStatus);
 window.addEventListener("DOMContentLoaded", resumePendingWhatsAppAfterAuth);
 
+// Substitua o bloco window.AureliaAccount do seu script.js por tudo abaixo.
+// Se já tinha colado o código de logout anterior, apague-o para não duplicar.
+
 window.AureliaAccount = {
   storageService,
   authService,
@@ -2205,8 +2208,19 @@ window.AureliaAccount = {
     openWhatsApp(message) {
       openWhatsAppUrl(message);
     },
-    createForProduct(produto, quantity = 1, variation = {}) {
-      window.AureliaAccount.openProductWhatsApp(produto, quantity, variation);
+    createForProduct(product, quantity = 1, variation = {}) {
+      const currentUser = authService.getCurrentUser();
+
+      requestService.registerRequest({
+        productId: product.id,
+        productName: product.nome,
+        image: product.img || "",
+        price: Number(product.preco || 0),
+        quantity,
+        variation
+      });
+
+      openWhatsAppUrl(buildWhatsAppMessage(product, currentUser, quantity, variation));
     }
   },
   openProductWhatsApp(product, quantity = 1, variation = {}) {
@@ -2226,24 +2240,46 @@ window.AureliaAccount = {
       storageService.remove(ACCOUNT_STORAGE_KEYS.pending);
       return false;
     }
-    const currentUser = authService.getCurrentUser();
-    const message = buildWhatsAppMessage(product, currentUser, pending.quantity || 1, pending.variation || {});
-    if (currentUser) {
-      requestService.registerRequest({
-        productId: product.id,
-        productName: product.nome,
-        image: product.img || "",
-        price: Number(product.preco || 0),
-        quantity: pending.quantity || 1,
-        variation: pending.variation || {}
-      });
-    }
-    openWhatsAppUrl(message);
+    window.AureliaAccount.whatsappService.createForProduct(
+      product,
+      pending.quantity || 1,
+      pending.variation || {}
+    );
     storageService.remove(ACCOUNT_STORAGE_KEYS.pending);
     return true;
   }
 };
 
+// Mostra o botão da conta ou o de sair
+function updateAccountUI() {
+  const loggedIn = Boolean(authService.getCurrentUser());
+  const accountBtn = document.querySelector("[data-account-trigger]");
+  const logoutBtn = document.querySelector("[data-logout-btn]");
+
+  if (accountBtn) accountBtn.hidden = loggedIn;
+  if (logoutBtn) logoutBtn.hidden = !loggedIn;
+}
+
+// Logout no PHP e no navegador
+document.addEventListener("click", async event => {
+  if (!event.target.closest("[data-logout-btn]")) return;
+
+  try {
+    const response = await fetch("/logout", {
+      method: "POST",
+      credentials: "same-origin"
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    storageService.remove(ACCOUNT_STORAGE_KEYS.session);
+    window.location.reload();
+  } catch (error) {
+    alert("Não foi possível sair. Tente novamente.");
+  }
+});
+
+document.addEventListener("DOMContentLoaded", updateAccountUI);
+updateAccountUI();
 function comprarPeloWhatsApp(id, quantity = 1, variation = {}) {
   const produto = getProductById(id);
   if (!produto) return;

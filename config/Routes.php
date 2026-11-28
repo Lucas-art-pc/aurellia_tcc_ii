@@ -19,6 +19,7 @@ use Usuario\Tcc\Controller\ClientController\HomeController;
 use Usuario\Tcc\Controller\ClientController\LoginController;
 use Usuario\Tcc\Controller\ClientController\ProcessaCadastroController;
 use Usuario\Tcc\Controller\AdminController\ProcessaLoginAdminController;
+use Usuario\Tcc\Controller\ClientController\LogoutController;
 use Usuario\Tcc\Controller\ClientController\ProcessaLoginController;
 use Usuario\Tcc\Controller\ClientController\ProdutoController;
 use Usuario\Tcc\Controller\ClientController\PulseirasController;
@@ -47,6 +48,7 @@ return[
   'POST|/login-admin' => [ProcessaLoginAdminController::class, 'requestProcess'],
   'POST|/editar-produto' => [ProcessaEdicaoController::class, 'requestProcess'],
   'POST|/adicionar-produto' => [ProcessaAdicaoProdutoController::class, 'requestProcess'],
+  'POST|/logout' => [LogoutController::class, 'requestProcess']
 
 
 

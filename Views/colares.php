@@ -58,7 +58,7 @@
         <p
           class="category-product-count"
           id="categoryProductCount"
-          aria-live="polite"><?= count($aneis) ?> <?= count($aneis) === 1 ? 'peça' : 'peças' ?></p>
+          aria-live="polite"><?= count($colares) ?> <?= count($colares) === 1 ? 'peça' : 'peças' ?></p>
         <div class="category-filter-group">
           <label for="sortProducts">Ordenar por</label>
           <select id="sortProducts" aria-label="Ordenar produtos">
@@ -75,7 +75,7 @@
         id="categoryProducts"
         aria-label="Produtos desta categoria">
         <div class="grid-produtos" id="gridProdutos" aria-live="polite">
-          <?php foreach (array_values($aneis) as $indice => $anel): ?>
+          <?php foreach (array_values($colares) as $indice => $anel): ?>
             <?php
             $id     = (int) $anel->getId();
             $nome   = htmlspecialchars($anel->getNome());

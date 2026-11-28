@@ -58,7 +58,7 @@
         <p
           class="category-product-count"
           id="categoryProductCount"
-          aria-live="polite"><?= count($aneis) ?> <?= count($aneis) === 1 ? 'peça' : 'peças' ?></p>
+          aria-live="polite"><?= count($brincos) ?> <?= count($brincos) === 1 ? 'peça' : 'peças' ?></p>
         <div class="category-filter-group">
           <label for="sortProducts">Ordenar por</label>
           <select id="sortProducts" aria-label="Ordenar produtos">

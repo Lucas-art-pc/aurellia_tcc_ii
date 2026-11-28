@@ -3749,6 +3749,13 @@ a.wa{
   .category-card,.category-card-image img,.category-card-link{transition:none;animation:none}
 }
 
+
+
+/* Adicione no final de styles/styles.css */
+.account-trigger [hidden] {
+  display: none !important;
+}
+
 .nav .brand-mark{
   width:40px;
   height:40px;

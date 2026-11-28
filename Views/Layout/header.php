@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/filtros.css" />
   </head>
-    <body>
+  <body>
     <!-- NAV -->
     <header id="nav" class="nav">
       <div class="nav-inner">
@@ -46,6 +46,25 @@
               <svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M12 12.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6.5 7a6.5 6.5 0 0 1 13 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn logout-btn"
+              data-logout-btn
+              aria-label="Sair da conta"
+              title="Sair"
+              hidden
+            >
+              <svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.6"
