@@ -1,1 +1,3 @@
 /config/db-connection.php
+/vendor/
+.env

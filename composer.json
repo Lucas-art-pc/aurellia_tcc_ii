@@ -11,5 +11,9 @@
             "email": "lmbosso2008@gmail.com"
         }
     ],
-    "require": {}
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo_mysql": "*",
+        "vlucas/phpdotenv": "^5.8"
+    }
 }
