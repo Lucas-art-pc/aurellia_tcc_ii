@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta
       name="description"
-      content="Explore a coleção Aurélia e fale conosco sobre as peças pelo WhatsApp."
+      content="Explore a coleção Aurelle e fale conosco sobre as peças pelo WhatsApp."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

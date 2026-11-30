@@ -25,7 +25,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Aurélia</span>
+        <span>© 2026 Aurelle</span>
         <span>Atendimento direto pelo WhatsApp.</span>
       </div>
     </footer>

@@ -12,12 +12,12 @@ $menuAdmin = [
   <button type="button" class="au-toggle" aria-controls="auSidebar" aria-expanded="false" aria-label="Abrir menu">
     <span></span><span></span><span></span>
   </button>
-  <a class="au-brand" href="/dashboard">Aurélia</a>
+  <a class="au-brand" href="/dashboard">Aurelle</a>
 </header>
 
 <aside class="au-sidebar" id="auSidebar">
   <div class="au-sidebar-head">
-    <a class="au-brand" href="/dashboard">Aurélia</a>
+    <a class="au-brand" href="/dashboard">Aurelle</a>
     <small>Painel administrativo</small>
   </div>
 

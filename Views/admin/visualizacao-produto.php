@@ -17,7 +17,7 @@ $temPromocao = $promocional !== null && $promocional > 0 && $promocional < $prod
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f5f0e6" />
-  <title>Visualização do produto | Aurélia</title>
+  <title>Visualização do produto | Aurelle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

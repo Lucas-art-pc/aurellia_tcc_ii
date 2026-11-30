@@ -296,7 +296,7 @@
       <div class="card-content">
         <span class="card-label">ATENDIMENTO DIRETO</span>
         <h2>WHATSAPP</h2>
-        <span class="card-info">(18) 99641-7009</span>
+        <span class="card-info">(18) 99648 - 5507</span>
       </div>
 
       <span class="card-arrow" aria-hidden="true">↗</span>

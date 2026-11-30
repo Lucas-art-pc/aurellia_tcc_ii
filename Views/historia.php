@@ -9,7 +9,7 @@
 
       <section class="contato" aria-labelledby="contatoTitle">
         <div class="contato-escrever">
-          <h1 id="contatoTitle">Fale com a <em>Aurélia</em></h1>
+          <h1 id="contatoTitle">Fale com a <em>Aurelle</em></h1>
           <p class="contato-lead">
             Pergunte sobre uma peça, um pedido ou os cuidados com a sua joia.
             A conversa continua no WhatsApp.
@@ -43,7 +43,7 @@
           <p class="contato-balao" id="contatoPrevia"></p>
           <div class="contato-direto">
             <p>Prefere escrever direto?</p>
-            <a href="https://wa.me/5518998183116" target="_blank" rel="noopener">(18) 99818-3116</a>
+            <a href="https://wa.me/5518996485507" target="_blank" rel="noopener">(18) 99648 - 5507</a>
           </div>
         </aside>
       </section>
@@ -166,7 +166,7 @@
         form.addEventListener("submit", (e) => {
           e.preventDefault();
           window.open(
-            `https://wa.me/5518998183116?text=${encodeURIComponent(montarMensagem())}`,
+            `https://wa.me/5518996485507?text=${encodeURIComponent(montarMensagem())}`,
             "_blank",
             "noopener"
           );

@@ -157,7 +157,7 @@ require_once __DIR__ . "/Layout/header.php";
             role="status"
             aria-live="polite"></p>
           <div class="product-assurances">
-            <span>Compra e atendimento direto com a Aurélia</span>
+            <span>Compra e atendimento direto com a Aurelle</span>
           </div>
         </div>
       </section>
@@ -217,7 +217,7 @@ require_once __DIR__ . "/Layout/header.php";
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Aurélia</span><span>Atendimento direto pelo WhatsApp.</span>
+    <span>© 2026 Aurelle</span><span>Atendimento direto pelo WhatsApp.</span>
   </div>
 </footer>
 

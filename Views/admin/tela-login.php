@@ -10,7 +10,7 @@ unset($_SESSION['erro_admin']);
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f5f0e6" />
-  <title>Acesso administrativo | Aurélia</title>
+  <title>Acesso administrativo | Aurelle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -41,7 +41,7 @@ unset($_SESSION['erro_admin']);
             type="text"
             inputmode="email"
             autocomplete="username"
-            placeholder="admin@aurelia.com.br"
+            placeholder="admin@aurelle.com.br"
             required />
         </label>
 
@@ -72,7 +72,7 @@ unset($_SESSION['erro_admin']);
       </form>
     </div>
 
-    <p class="login-footer">© 2026 Aurélia · Acesso reservado</p>
+    <p class="login-footer">© 2026 Aurelle · Acesso reservado</p>
   </main>
 
   <!-- Atenção: se o admin.js interceptar o submit deste form (preventDefault + localStorage),

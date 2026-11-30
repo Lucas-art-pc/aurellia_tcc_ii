@@ -9,7 +9,7 @@
     <span class="eyebrow" id="categoryPageLabel">— Anéis</span>
     <h1 id="categoryPageTitle">Anéis</h1>
     <p id="categoryPageDescription">
-      Explore os anéis disponíveis na coleção Aurélia.
+      Explore os anéis disponíveis na coleção Aurelle.
     </p>
   </section>
   <div class="catalog-shell">
