@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
-Dotenv\Dotenv::createUnsafeImmutable(__DIR__)->safeLoad();
+Dotenv\Dotenv::createUnsafeImmutable(dirname(__DIR__))->safeLoad();
 function conectarBanco(): PDO {
     static $pdo = null;
     if ($pdo !== null) {
