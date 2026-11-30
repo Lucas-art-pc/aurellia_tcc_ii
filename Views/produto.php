@@ -212,7 +212,7 @@ require_once __DIR__ . "/Layout/header.php";
     </div>
     <div>
       <h4>Atendimento</h4>
-      <a href="index.html#contato">Fale conosco</a>
+      <a href="/#contato">Fale conosco</a>
       <a href="https://wa.me/5518998183116" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>

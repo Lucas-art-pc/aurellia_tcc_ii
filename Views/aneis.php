@@ -2,7 +2,7 @@
 
 <main class="category-page-main">
   <nav class="breadcrumbs" aria-label="Caminho da página">
-    <a href="index.html#home">Início</a>
+    <a href="/#home">Início</a>
     <span aria-hidden="true">/</span>
     <span>Anéis</span>
   </nav>

@@ -64,7 +64,7 @@
         <strong id="inactiveNoticeCount">0</strong> produtos estão inativos e
         não aparecem na loja.
       </p>
-      <a class="text-link" href="produtos.html?filterStatus=false">Revisar produtos inativos</a>
+      <a class="text-link" href="/lista-produtos">Revisar produtos inativos</a>
     </section>
     <section class="panel-card recent-panel">
       <div class="panel-heading">
@@ -72,7 +72,7 @@
           <h3>Produtos atualizados recentemente</h3>
           <p>Retome o trabalho sem procurar cada peça no catálogo.</p>
         </div>
-        <a class="text-link" href="produtos.html">Ver todos</a>
+        <a class="text-link" href="/lista-produtos">Ver todos</a>
       </div>
       <div class="table-wrap" id="recentProductsWrap">
         <table class="admin-table">
