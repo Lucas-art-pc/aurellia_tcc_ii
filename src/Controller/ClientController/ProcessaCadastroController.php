@@ -19,7 +19,7 @@ class ProcessaCadastroController implements Controller
 
       $nome  = trim((string) filter_input(INPUT_POST, 'name_user', FILTER_SANITIZE_SPECIAL_CHARS));
       $email = filter_input(INPUT_POST, 'email_user', FILTER_VALIDATE_EMAIL);
-      $type = 'admin';
+      $type = 'user';
       $senha = (string) filter_input(INPUT_POST, 'password_user');
 
       // Validações
