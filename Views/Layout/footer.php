@@ -1,7 +1,7 @@
  <footer class="footer">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="brand">
+          <a href="/" class="brand">
             <span class="brand-name">AURELLE</span>
           </a>
           <p class="footer-about">
@@ -12,9 +12,9 @@
         <div>
           <h4>Explore</h4>
           <a href="/">Início</a>
-          <a href="#novidades">Novidades</a>
-          <a href="historia.html">Nossa história</a>
-          <a href="#contato">Fale conosco</a>
+          <a href="/#novidades">Novidades</a>
+          <a href="/cadastro">Criar conta</a>
+          <a href="/#contato">Fale conosco</a>
         </div>
         <div>
           <h4>Atendimento</h4>
