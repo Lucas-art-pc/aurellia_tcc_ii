@@ -12,14 +12,14 @@ class ProcessaCadastroController implements Controller
   public function requestProcess()
   {
     if (isset($_POST['criar'])) {
-      error_log(print_r($_POST, true));
+      
       if (session_status() === PHP_SESSION_NONE) {
         session_start();
       }
 
       $nome  = trim((string) filter_input(INPUT_POST, 'name_user', FILTER_SANITIZE_SPECIAL_CHARS));
       $email = filter_input(INPUT_POST, 'email_user', FILTER_VALIDATE_EMAIL);
-      $type = 'user';
+      $type = 'admin';
       $senha = (string) filter_input(INPUT_POST, 'password_user');
 
       // Validações
@@ -46,6 +46,7 @@ class ProcessaCadastroController implements Controller
 
       // Cria o usuário com a senha em hash
       $hash = password_hash($senha, PASSWORD_DEFAULT);
+
       $idUser = $this->userRepository->criar($nome, $email, $type, $hash);
 
       if (!$idUser) {
