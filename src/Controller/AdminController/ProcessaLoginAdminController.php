@@ -2,6 +2,7 @@
 
 namespace Usuario\Tcc\Controller\AdminController;
 
+use Usuario\Tcc\Auth\Auth;
 use Usuario\Tcc\Controller\Controller;
 use Usuario\Tcc\Repository\UserRepository;
 
@@ -12,9 +13,6 @@ class ProcessaLoginAdminController implements Controller
   public function requestProcess()
   {
     if (isset($_POST['autenticar'])) {
-      if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-      }
 
       $email = filter_input(INPUT_POST, 'email_user', FILTER_VALIDATE_EMAIL);
       $senha = (string) ($_POST['password_user'] ?? '');

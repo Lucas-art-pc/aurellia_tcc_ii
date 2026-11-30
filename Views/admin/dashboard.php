@@ -15,9 +15,12 @@
   <link
     rel="stylesheet"
     href="styles/responsive.css" />
+  <link rel="stylesheet" href="/styles/sidebar.css" />
 </head>
 
-<body>
+<body class="au-layout">
+  <?php require __DIR__ . '/../Components/sidebar-admin.php'; ?>
+
   <div data-admin-page="dashboard">
     <section class="welcome-row">
       <div>
@@ -110,6 +113,7 @@
   <script src="/js/admin/storage.js"></script>
   <script src="/js/admin/ui.js"></script>
   <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/sidebar.js"></script>
 </body>
 
 </html>

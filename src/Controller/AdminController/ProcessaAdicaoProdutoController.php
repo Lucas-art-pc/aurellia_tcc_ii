@@ -4,6 +4,7 @@ namespace Usuario\Tcc\Controller\AdminController;
 
 use Override;
 use Throwable;
+use Usuario\Tcc\Auth\Auth;
 use Usuario\Tcc\Controller\Controller;
 use Usuario\Tcc\Model\Products;
 use Usuario\Tcc\Repository\ProductRepository;
@@ -26,6 +27,7 @@ class ProcessaAdicaoProdutoController implements Controller
   #[Override]
   public function requestProcess()
   {
+    Auth::exigirAdmin();
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
       $this->redirecionar('/adicionar-produto');
     }

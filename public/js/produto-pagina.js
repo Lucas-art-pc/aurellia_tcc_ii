@@ -21,9 +21,10 @@
   });
 
   // Sacola: um clique no botão padrão do carrinho para cada unidade
-  $('addProductToCart')?.addEventListener('click', () => {
-    for (let i = 0; i < quantidade(); i++) $('cartProxy').click();
-  });
+  // Sacola: uma única chamada, já com a quantidade escolhida
+$('addProductToCart')?.addEventListener('click', () => {
+  adicionarAoCarrinho(id, $('cartProxy'), quantidade());
+});
 
   // WhatsApp
   const linkWhats = (texto) => `https://wa.me/${telefone}?text=${encodeURIComponent(texto)}`;

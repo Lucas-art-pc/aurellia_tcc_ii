@@ -29,9 +29,12 @@ $subcategorias = [
     rel="stylesheet" />
   <link rel="stylesheet" href="/styles/admin.css" />
   <link rel="stylesheet" href="/styles/responsive.css" />
+  <link rel="stylesheet" href="/styles/sidebar.css" />
 </head>
 
-<body>
+<body class="au-layout">
+  <?php require __DIR__ . '/../Components/sidebar-admin.php'; ?>
+
   <div data-admin-page="edit">
     <section class="page-intro">
       <div>
@@ -246,6 +249,7 @@ $subcategorias = [
   <!-- Só o necessário para o layout do admin (menu lateral etc.) -->
   <script src="/js/admin/ui.js"></script>
   <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/sidebar.js"></script>
 </body>
 
 </html>

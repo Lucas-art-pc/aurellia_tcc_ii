@@ -57,38 +57,6 @@
 </div>
 
 <!-- SOBRE A COLEÇÃO -->
-<section
-  class="category-section"
-  id="categorias"
-  aria-labelledby="categoryTitle">
-  <div class="category-heading">
-    <div>
-      <span class="eyebrow">— Explore</span>
-      <h2 id="categoryTitle">Encontre a sua <em>peça.</em></h2>
-    </div>
-    <div class="category-controls" aria-label="Navegação das categorias">
-      <button
-        class="category-arrow"
-        id="categoryPrev"
-        type="button"
-        aria-label="Categorias anteriores">
-        ←
-      </button>
-      <button
-        class="category-arrow"
-        id="categoryNext"
-        type="button"
-        aria-label="Próximas categorias">
-        →
-      </button>
-    </div>
-  </div>
-  <div
-    class="category-track"
-    id="categoryTrack"
-    tabindex="0"
-    aria-label="Categorias de produtos"></div>
-</section>
 
 <!-- PRODUTOS -->
 <section id="produtos" class="produtos">
@@ -337,7 +305,7 @@
     <!-- Instagram -->
     <a
       class="instagram-card"
-      href="https://instagram.com/moblyt.oficial"
+      href="https://www.instagram.com/aurelle_ejoias"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Acessar o Instagram da Moblyt">

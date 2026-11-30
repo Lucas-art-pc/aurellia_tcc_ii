@@ -25,9 +25,12 @@ $temPromocao = $promocional !== null && $promocional > 0 && $promocional < $prod
     rel="stylesheet" />
   <link rel="stylesheet" href="/styles/admin.css?v=admin-refinement-20261020-2" />
   <link rel="stylesheet" href="/styles/responsive.css?v=admin-refinement-20261020-2" />
+  <link rel="stylesheet" href="/styles/sidebar.css" />
 </head>
 
-<body>
+<body class="au-layout">
+  <?php require __DIR__ . '/../Components/sidebar-admin.php'; ?>
+
   <div data-admin-page="preview">
     <section class="page-intro">
       <div>
@@ -106,6 +109,7 @@ $temPromocao = $promocional !== null && $promocional > 0 && $promocional < $prod
 
   <script src="/js/admin/ui.js"></script>
   <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/sidebar.js"></script>
 </body>
 
 </html>

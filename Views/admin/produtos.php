@@ -17,9 +17,12 @@
   <link
     rel="stylesheet"
     href="styles/responsive.css?v=products-toolbar-20261022-1" />
+  <link rel="stylesheet" href="/styles/sidebar.css" />
 </head>
 
-<body>
+<body class="au-layout">
+  <?php require __DIR__ . '/../Components/sidebar-admin.php'; ?>
+
   <div data-admin-page="products">
     <section class="page-intro">
       <div>
@@ -133,6 +136,7 @@
   <script src="/js/admin/ui.js"></script>
   <script src="/js/admin/admin.js"></script>
   <script src="/js/admin/filtro-produtos.js"></script>
+  <script src="/js/admin/sidebar.js"></script>
 </body>
 
 </html>

@@ -1911,7 +1911,18 @@ function cartItemKey(id, variation = {}) {
 }
 
 function adicionarAoCarrinho(id, button, quantity = 1, variation = {}) {
-  const produto = produtos.find(item => String(item.id) === String(id));
+  let produto = produtos.find(item => String(item.id) === String(id));
+
+  // página do produto: usa os dados que estão no próprio botão
+  if (!produto && button?.dataset.nome) {
+    produto = {
+      id: button.dataset.id,
+      nome: button.dataset.nome,
+      preco: Number(button.dataset.preco),
+      img: button.dataset.imagem
+    };
+  }
+
   if (!produto) throw new Error("Produto não encontrado.");
   if (!Number.isInteger(quantity) || quantity < 1) throw new Error("Escolha uma quantidade válida.");
 
@@ -2299,6 +2310,8 @@ window.AureliaStorefront.buyOnWhatsApp = comprarPeloWhatsApp;
 --------------------------------------------------------- */
 
 for (const productList of [grid, featuredGrid]) {
+  // botão da página de produto (fica fora das grades)
+  
   if (!productList) continue;
 
   productList.addEventListener("click", e => {

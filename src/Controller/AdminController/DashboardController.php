@@ -3,6 +3,7 @@
 namespace Usuario\Tcc\Controller\AdminController;
 
 use Override;
+use Usuario\Tcc\Auth\Auth;
 use Usuario\Tcc\Controller\Controller;
 use Usuario\Tcc\Repository\ProductRepository;
 
@@ -12,6 +13,7 @@ class DashboardController implements Controller{
   #[Override]
   public function requestProcess()
   {
+    Auth::exigirAdmin();
     $contadorAtivos = $this->productRepository->contaProdutosAtivos();
     $produtosAtualizados = $this->productRepository->atualizadosRecentemente();
     $contadorProdutos = $this->productRepository->contaProdutos();

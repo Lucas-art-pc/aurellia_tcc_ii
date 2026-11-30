@@ -3,6 +3,7 @@
 namespace Usuario\Tcc\Controller\AdminController;
 
 use Override;
+use Usuario\Tcc\Auth\Auth;
 use Usuario\Tcc\Controller\Controller;
 use Usuario\Tcc\Repository\ProductRepository;
 
@@ -17,9 +18,7 @@ class ProcessaEdicaoController implements Controller
   #[Override]
   public function requestProcess()
   {
-    if (session_status() === PHP_SESSION_NONE) {
-      session_start();
-    }
+    Auth::exigirAdmin();
 
     // Só admin acessa
     if (($_SESSION['type_user'] ?? null) !== 'admin') {

@@ -33,7 +33,7 @@
           <a href="/brincos">Brincos</a>
           <a href="/colares">Colares</a>
           <a href="/pulseiras">Pulseiras</a>
-          <a href="/contato">Contato</a>
+          <a href="/contato">Historia</a>
         </nav>
         <div class="nav-actions">
           <div class="account-trigger" data-account-trigger-wrap>

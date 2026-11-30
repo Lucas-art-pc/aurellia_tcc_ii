@@ -26,7 +26,7 @@
             a eles.
           </p>
           <div class="story-actions">
-            <a class="btn btn-gold" href="index.html#produtos"
+            <a class="btn btn-gold" href="/#produtos"
               >Conheça os destaques da loja <span aria-hidden="true">→</span></a
             >
           </div>

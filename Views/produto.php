@@ -36,15 +36,15 @@ if (!$produto) {
 require_once __DIR__ . "/Layout/header.php";
 ?>
 
-  <main id="productMain" class="product-page">
-    <?php if (!$produto): ?>
+<main id="productMain" class="product-page">
+  <?php if (!$produto): ?>
     <div id="productNotFound" class="product-not-found">
       <span class="eyebrow">— Peça indisponível</span>
       <h1>Não encontramos <em>este produto.</em></h1>
       <p>Ele pode ter sido removido ou não estar mais disponível.</p>
       <a class="btn btn-gold" href="/#produtos">Voltar à loja</a>
     </div>
-    <?php else: ?>
+  <?php else: ?>
     <div
       id="productContent"
       data-id="<?= $id ?>"
@@ -137,7 +137,8 @@ require_once __DIR__ . "/Layout/header.php";
               data-nome="<?= $e($nome) ?>"
               data-preco="<?= $precoJs ?>"
               data-imagem="<?= $e($imagem) ?>"
-              hidden></button>
+              hidden>Adicionar à sacola <span aria-hidden="true">→</span>
+            </button>
           <?php endif; ?>
           <button
             id="buyProductWhatsApp"
@@ -188,92 +189,92 @@ require_once __DIR__ . "/Layout/header.php";
       </section>
 
     </div>
-    <?php endif; ?>
-  </main>
+  <?php endif; ?>
+</main>
 
-  <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="brand">
-          <span class="brand-name">AURELLE</span>
-        </a>
-        <p class="footer-about">
-          Explore as peças da coleção e escolha como quer continuar sua
-          compra.
-        </p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="index.html">Início</a>
-        <a href="index.html#novidades">Novidades</a>
-        <a href="historia.html">Nossa história</a>
-        <a href="index.html#contato">Fale conosco</a>
-      </div>
-      <div>
-        <h4>Atendimento</h4>
-        <a href="index.html#contato">Fale conosco</a>
-        <a href="https://wa.me/5518998183116" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="brand">
+        <span class="brand-name">AURELLE</span>
+      </a>
+      <p class="footer-about">
+        Explore as peças da coleção e escolha como quer continuar sua
+        compra.
+      </p>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Aurélia</span><span>Atendimento direto pelo WhatsApp.</span>
+    <div>
+      <h4>Explore</h4>
+      <a href="/">Início</a>
+      <a href="/#novidades">Novidades</a>
+      <a href="/contato">Nossa história</a>
+      <a href="/#contato">Fale conosco</a>
     </div>
-  </footer>
+    <div>
+      <h4>Atendimento</h4>
+      <a href="index.html#contato">Fale conosco</a>
+      <a href="https://wa.me/5518998183116" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Aurélia</span><span>Atendimento direto pelo WhatsApp.</span>
+  </div>
+</footer>
 
-  <div
-    id="productLightbox"
-    class="product-lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Imagem ampliada do produto"
-    aria-hidden="true"
-    hidden>
-    <button
-      id="lightboxClose"
-      class="lightbox-close"
-      type="button"
-      aria-label="Fechar imagem ampliada">
+<div
+  id="productLightbox"
+  class="product-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Imagem ampliada do produto"
+  aria-hidden="true"
+  hidden>
+  <button
+    id="lightboxClose"
+    class="lightbox-close"
+    type="button"
+    aria-label="Fechar imagem ampliada">
+    ×
+  </button>
+  <img id="lightboxImage" alt="" />
+</div>
+
+<div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+<aside
+  class="cart-panel"
+  id="cartPanel"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cartTitle"
+  aria-hidden="true">
+  <div class="cart-header">
+    <div>
+      <span class="eyebrow">— Sua seleção</span>
+      <h2 id="cartTitle">Minha <em>sacola</em></h2>
+    </div>
+    <button class="cart-close" id="cartClose" aria-label="Fechar sacola">
       ×
     </button>
-    <img id="lightboxImage" alt="" />
   </div>
-
-  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
-  <aside
-    class="cart-panel"
-    id="cartPanel"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cartTitle"
-    aria-hidden="true">
-    <div class="cart-header">
-      <div>
-        <span class="eyebrow">— Sua seleção</span>
-        <h2 id="cartTitle">Minha <em>sacola</em></h2>
-      </div>
-      <button class="cart-close" id="cartClose" aria-label="Fechar sacola">
-        ×
-      </button>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-empty" id="cartEmpty">
+    <p>Carrinho vazio</p>
+    <button class="btn btn-gold" id="continueShopping">
+      Continuar comprando
+    </button>
+  </div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total">
+      <span>Total</span><strong id="cartTotal">R$ 0,00</strong>
     </div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-empty" id="cartEmpty">
-      <p>Carrinho vazio</p>
-      <button class="btn btn-gold" id="continueShopping">
-        Continuar comprando
-      </button>
-    </div>
-    <div class="cart-footer" id="cartFooter">
-      <div class="cart-total">
-        <span>Total</span><strong id="cartTotal">R$ 0,00</strong>
-      </div>
-      <button class="btn btn-gold full" id="checkoutBtn">
-        Finalizar pelo WhatsApp →
-      </button>
-    </div>
-  </aside>
-  <script src="/js/admin/storage.js?v=retire-ring-seed-product-20261106-1"></script>
-  <script src="/js/script.js?v=account-icon-dashboard-20261116-1"></script>
-  <script src="/js/produto-pagina.js"></script>
+    <button class="btn btn-gold full" id="checkoutBtn">
+      Finalizar pelo WhatsApp →
+    </button>
+  </div>
+</aside>
+<script src="/js/script.js"></script>
+<script src="/js/produto-pagina.js"></script>
+</body>
 </body>
 
 </html>
